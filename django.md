@@ -1,3 +1,15 @@
+# Model manager
+https://docs.djangoproject.com/en/2.1/topics/db/managers/#default-managers
+Лучше всегда узкаываться default_manager_name
+Иначе будет использоваться первый найденный
+
+# Queryset to dict
+```python
+dict(Keyword.objects.filter(
+    adgroup__campaign__app__customer=self.ad_account.customer,
+).values_list('channel_keyword_id', 'id'))
+```
+
 # Update model fields  
 1. Добавить миграцией новые поля, переключить код на работу с новыми полями, убрать все прямые обращения к старым полям. Залить на прод. Пожить день.
 2. Проверить что в старые поля за это время не попадали новые данные а старые данные в старых полях не изменялись относительно новых полей.
