@@ -19,6 +19,12 @@ dict(Keyword.objects.filter(
 
 
 # Queryset  
+## iterator()
+Вместо all() для работы с большими выборками лучше использовать iterator()
+https://app.asana.com/0/983980156954936/984841705084635
+Но нужно учесть, что при этом не работает prefetch_related()
+https://github.com/django-import-export/django-import-export/issues/774#issue-318027752
+
 ## prefetch_related  
 К prefetch объектам стоит обращаться по индексу, иначе будет выполнен sql запрос  
 ```python
