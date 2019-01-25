@@ -13,7 +13,26 @@ dict(Keyword.objects.filter(
 # Update model fields  
 1. Добавить миграцией новые поля, переключить код на работу с новыми полями, убрать все прямые обращения к старым полям. Залить на прод. Пожить день.
 2. Проверить что в старые поля за это время не попадали новые данные а старые данные в старых полях не изменялись относительно новых полей.
-3. Убрать из модели старые поля, сделать миграцию и замокать её, чтобы при деплое она применилась но по факту столбцы в БД остались. Пример есть в 0503_auto_20181010_1227 миграции
+3. Убрать из модели старые поля, сделать миграцию и замокать её, чтобы при деплое она применилась но по факту столбцы в БД остались. Пример есть в 0583_remove_connectedchannel_sms_code миграции
+```python
+class Migration(migrations.Migration):
+    dependencies = [
+        ('core', '0582_auto_20181206_1602'),
+    ]
+
+    operations = [
+        migrations.RemoveField(
+            model_name='connectedchannel',
+            name='sms_code',
+        ),
+    ]
+
+    def apply(self, project_state, schema_editor, collect_sql=False):
+        return project_state.clone()
+
+    def unapply(self, project_state, schema_editor, collect_sql=False):
+        return project_state.clone()
+```
 4. Залить на прод, пожить день
 5. Сделать raw миграцию которая удаляет старые колонки из БД.
 
