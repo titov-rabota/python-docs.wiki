@@ -12,3 +12,36 @@ FROM
 WHERE raw IS NOT NULL 
   AND raw->'Variations'->'Variation' IS NOT NULL
 ```
+
+
+# Оптимизация запросов (id сущностей)  
+Мы не оптимально указываем поля для группировки.  
+А точнее - ID сущностей.
+
+Пример запроса:
+```sql
+SELECT
+    "stats_general"."app_id",
+    "stats_general"."date",
+    "core_app"."name",
+    "core_app"."platform",
+    coalesce(sum("stats_general"."budget_spend"), 0.0) AS "budget_spend"
+FROM
+    "stats_general"
+INNER JOIN "core_app" ON ("stats_general"."app_id" = "core_app"."id")
+WHERE ("stats_general"."customer_id" = 481
+    AND "stats_general"."has_partition" = TRUE
+    AND "stats_general"."date" >= '2018-12-01'::date
+    AND "stats_general"."date" <= '2018-12-31'::date)
+GROUP BY
+    "stats_general"."app_id",
+    "stats_general"."date",
+    "core_app"."name",
+    "core_app"."platform"
+ORDER BY
+    "stats_general"."date" ASC;
+```
+
+В нем мы запрашиваем поле "stats_general"."app_id" и по нему делаем группировку.
+Если заменить "stats_general"."app_id" на "core_app"."id", то Postgres сможет исключить поля "core_app"."name" и "core_app"."platform" из GROUP BY и эффективнее выполнить запрос.
+Можете проверить сами.
