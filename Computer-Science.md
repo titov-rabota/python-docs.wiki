@@ -23,7 +23,10 @@ it faster in general, but has a problem with tall trees
 
 ## Weighted quick union
 Same as a quick union, but we connect a small tree to bigger one.  
-So we will create widest tree instead of taller one.
+So we will create widest tree instead of taller one.  
+  
+Comlexity: logN
+
 
 ## Weighted quick union with path compression
 Instead of link roots of 2 trees we will detach node of 1st tree and link it to it`s root and link 2nd tree to the same root. We will make a flat tree.
