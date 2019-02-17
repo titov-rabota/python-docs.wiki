@@ -1,1 +1,26 @@
-test
+# Connection problem
+## Quick find  
+1 2 3 4 5 6 7  <-- nodes  
+4 4 3 3 2 3 3  <-- set number  
+{1,2} {3,4,6,7} {5} <-- sets of connected nodes  
+
+Comlexity  
+init: N  
+union: N  
+connected: 1  
+
+## Quick union
+We can make a forest
+1 2 3 4 5 6 7  <-- nodes  
+1 1 2 2 5 5 6  <-- root  
+{1,2,3,4} {5,6,7} <-- sets of connected nodes  
+
+Comlexity  
+init: N  
+union: N  
+connected: N  
+it faster in general, but has a problem with tall trees  
+
+## Weighted quick union
+Same as a quick union, but we connect a small tree to bigger one.  
+So we will create widest tree instead of taller one.
