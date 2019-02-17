@@ -39,3 +39,6 @@ Instead of link roots of 2 trees we will detach node of 1st tree and link it to 
 Comlexity: log*N (log star function)  
 worst case: N + Mlog*N  
 slowly growing function
+
+# Percolation
+The system (square) is percolated when top and bottom are connected.
