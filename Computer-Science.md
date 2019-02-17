@@ -29,4 +29,7 @@ Comlexity: logN
 
 
 ## Weighted quick union with path compression
-Instead of link roots of 2 trees we will detach node of 1st tree and link it to it`s root and link 2nd tree to the same root. We will make a flat tree.
+Instead of link roots of 2 trees we will detach node of 1st tree and link it to it`s root and link 2nd tree to the same root. We will make a flat tree.  
+  
+Comlexity: log*N (log star function)  
+slowly growing function
