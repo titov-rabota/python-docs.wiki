@@ -16,5 +16,6 @@ for channel, ccs in groupby(ccs, lambda cc: cc.channel):
 
 # Mutable default parameters IS BAD BAD
 ```python
-def func(d=dict())
+def func(d=dict()):
+    ...
 ```
