@@ -10,5 +10,6 @@ if not set('<>').issubset(string)
 
 # GroupBy
 ```python
-for channel, ccs in groupby(ccs, lambda cc: cc.channel)
+for channel, ccs in groupby(ccs, lambda cc: cc.channel):
+    ...
 ```
