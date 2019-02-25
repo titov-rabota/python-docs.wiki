@@ -1,3 +1,6 @@
+#Common
+https://medium.com/@olgakozlova/вопросы-из-яндекса-895261c94e16
+
 # Substring
 # Flat list
 # Trim
