@@ -19,3 +19,7 @@ for channel, ccs in groupby(ccs, lambda cc: cc.channel):
 def func(d=dict()):
     ...
 ```
+
+# Exceptions
+`except` catches SystemExit and KeyboardInterrupt exceptions
+`Exception` doesn`t catch them
