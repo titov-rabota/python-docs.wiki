@@ -21,5 +21,5 @@ def func(d=dict()):
 ```
 
 # Exceptions
-`except` catches SystemExit and KeyboardInterrupt exceptions
+`except` catches all exception (including BaseException) SystemExit and KeyboardInterrupt  
 `Exception` doesn`t catch them
