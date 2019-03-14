@@ -51,6 +51,8 @@ user = User.objects.prefetch_related('pages').get(id=1)
 first_page = user.pages.all()[0]
 ```
 
+Иногда prefetch_related может помочь в экономии места, если использовать его вместо select_related
+
 ## Func substring
 ```python
 HierarchicalLogNode.objects.filter(
