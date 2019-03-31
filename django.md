@@ -86,4 +86,8 @@ qs.annotate(
 ## Func replace
 
 ## Async jobs in transaction problem  
+```python
+task = Task.objects.create(url=form.cleaned_data['url'])
+transaction.on_commit(lambda: get_url_length.delay(task.id))
+```
 https://spapas.github.io/2019/02/25/django-fix-async-db/
