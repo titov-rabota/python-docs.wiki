@@ -3,6 +3,9 @@ https://docs.djangoproject.com/en/2.1/topics/db/managers/#default-managers
 Лучше всегда узкаываться default_manager_name
 Иначе будет использоваться первый найденный
 
+# Model polimorphism  
+https://realpython.com/modeling-polymorphism-django-python/
+
 # Queryset to dict
 ```python
 dict(Keyword.objects.filter(
