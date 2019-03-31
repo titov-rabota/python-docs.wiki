@@ -84,3 +84,6 @@ qs.annotate(
 )
 ```
 ## Func replace
+
+## Async jobs in transaction problem  
+https://spapas.github.io/2019/02/25/django-fix-async-db/
