@@ -23,3 +23,6 @@ def func(d=dict()):
 # Exceptions
 `except` catches all exception (including BaseException) SystemExit and KeyboardInterrupt  
 `Exception` doesn`t catch them
+
+# Find a memory leak 
+https://medium.com/nuances-of-programming/поиск-и-устранение-утечек-памяти-в-python-570d595fb0d1
