@@ -49,5 +49,10 @@ ORDER BY
   
 # Импорт дампа 
 ```bash
-pg_restore -h localhost -U rent -d rent --clean /tmp/dump.dump
+su postgres 
+createuser username -P 
+dropdb database 
+createdb database -O user 
+psql database -f dump.sql
+PGPASSWORD=qwertgn1 pg_restore -h localhost -U rent -d rent --clean /tmp/dump.dump
 ```
