@@ -44,4 +44,10 @@ ORDER BY
 
 В нем мы запрашиваем поле "stats_general"."app_id" и по нему делаем группировку.
 Если заменить "stats_general"."app_id" на "core_app"."id", то Postgres сможет исключить поля "core_app"."name" и "core_app"."platform" из GROUP BY и эффективнее выполнить запрос.
-Можете проверить сами.
+Можете проверить сами.  
+  
+  
+# Импорт дампа 
+```bash
+pg_restore -h localhost -U rent -d rent --clean /tmp/dump.dump
+```
