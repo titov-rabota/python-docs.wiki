@@ -55,4 +55,21 @@ dropdb database
 createdb database -O user 
 psql database -f dump.sql
 PGPASSWORD=qwertgn1 pg_restore -h localhost -U rent -d rent --clean /tmp/dump.dump
+```  
+  
+  
+# Экспорт дампа  
+```bash
+# db to sql
+pg_dump -f dump.sql -Ox database
+# table to sql
+pg_dump -f dump.sql -t table -Ox database
+# dump
+PGPASSWORD=qwertgn1 pg_dump rent -h localhost -U rent -f ./dump.dump -F c
+# dump all
+ pg_dumpall -f dump.sql
+# csv
+su postgres
+psql hotzip
+COPY (SELECT * FROM users_owner AS uo LEFT JOIN auth_user AS au ON uo.user_id=au.id) TO '/tmp/owners.csv' DELIMITER ',' CSV HEADER;
 ```
