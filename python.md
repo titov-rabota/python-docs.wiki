@@ -14,6 +14,12 @@ for channel, ccs in groupby(ccs, lambda cc: cc.channel):
     ...
 ```
 
+# Group  
+```python
+def _groups(seq: List[str], size: int = TWITTER_REQUEST_LIMIT) -> Generator[List[str], None, None]:
+    return (seq[pos:pos + size] for pos in range(0, len(seq), size))
+```
+  
 # Mutable default parameters IS BAD BAD
 ```python
 def func(d=dict()):
