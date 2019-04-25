@@ -32,3 +32,10 @@ def func(d=dict()):
 
 # Find a memory leak 
 https://medium.com/nuances-of-programming/поиск-и-устранение-утечек-памяти-в-python-570d595fb0d1
+
+# default dict 
+```python
+tree = lambda: defaultdict(tree)
+my_dict = tree()
+my_dict['a']['b']['c'] = 1
+```
