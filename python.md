@@ -16,6 +16,10 @@ for channel, ccs in groupby(ccs, lambda cc: cc.channel):
 
 # Group  
 ```python
+def split_by_chunks(data: list, chunk_size: int):
+    for i in range(0, len(data), chunk_size):
+        yield data[i:i+chunk_size]
+
 def _groups(seq: List[str], size: int = TWITTER_REQUEST_LIMIT) -> Generator[List[str], None, None]:
     return (seq[pos:pos + size] for pos in range(0, len(seq), size))
 
