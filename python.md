@@ -18,6 +18,9 @@ for channel, ccs in groupby(ccs, lambda cc: cc.channel):
 ```python
 def _groups(seq: List[str], size: int = TWITTER_REQUEST_LIMIT) -> Generator[List[str], None, None]:
     return (seq[pos:pos + size] for pos in range(0, len(seq), size))
+
+for campaigns_ids_chunk in itertools.zip_longest(*[iter(campaigns_ids)] * MAX_CAMPAIGNS_IDS_PER_REQUEST):
+    pass
 ```
   
 # Mutable default parameters IS BAD BAD
