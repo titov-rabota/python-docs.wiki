@@ -25,7 +25,22 @@ Blog.objects.filter(entry__headline__contains='Lennon', entry__pub_date__year=20
 Blog.objects.filter(entry__headline__contains='Lennon').filter(entry__pub_date__year=2008)
 # will return [Blog]
 ```
-
+```python
+Blog.objects.exclude(
+    entry__headline__contains='Lennon',
+    entry__pub_date__year=2008,
+)
+# will exclude our blog
+```
+```python
+Blog.objects.exclude(
+    entry__in=Entry.objects.filter(
+        headline__contains='Lennon',
+        pub_date__year=2008,
+    ),
+)
+# will **not** exclude blog, because there are no entries with both condition
+```
 
 # Update model fields  
 1. Добавить миграцией новые поля, переключить код на работу с новыми полями, убрать все прямые обращения к старым полям. Залить на прод. Пожить день.
