@@ -13,6 +13,20 @@ dict(Keyword.objects.filter(
 ).values_list('channel_keyword_id', 'id'))
 ```
 
+# OneToMany queryset  
+https://docs.djangoproject.com/en/2.2/topics/db/queries/#lookups-that-span-relationships  
+Blog is a FK in Entry (Blog has many entries)
+If Blog has 4 entries: 2 with headline=Lennon and 2 **other** with pub_date 2008
+```python
+Blog.objects.filter(entry__headline__contains='Lennon', entry__pub_date__year=2008)
+# will return []
+```
+```python
+Blog.objects.filter(entry__headline__contains='Lennon').filter(entry__pub_date__year=2008)
+# will return [Blog]
+```
+
+
 # Update model fields  
 1. Добавить миграцией новые поля, переключить код на работу с новыми полями, убрать все прямые обращения к старым полям. Залить на прод. Пожить день.
 2. Проверить что в старые поля за это время не попадали новые данные а старые данные в старых полях не изменялись относительно новых полей.
