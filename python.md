@@ -26,6 +26,14 @@ def _groups(seq: List[str], size: int = TWITTER_REQUEST_LIMIT) -> Generator[List
 for campaigns_ids_chunk in itertools.zip_longest(*[iter(campaigns_ids)] * MAX_CAMPAIGNS_IDS_PER_REQUEST):
     pass
 ```
+
+https://nbviewer.jupyter.org/gist/vchaptsev/54f4c0db62f6bd742d0f2f2e9a9a9243
+```python
+def chunker(seq, size):
+    if not seq:
+        return [[]]
+    return (islice(seq, pos, pos + size) for pos in range(0, len(seq), size))
+```
   
 # Mutable default parameters IS BAD BAD
 ```python
