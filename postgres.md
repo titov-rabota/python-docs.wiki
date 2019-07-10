@@ -73,3 +73,10 @@ su postgres
 psql hotzip
 COPY (SELECT * FROM users_owner AS uo LEFT JOIN auth_user AS au ON uo.user_id=au.id) TO '/tmp/owners.csv' DELIMITER ',' CSV HEADER;
 ```
+  
+  
+# Индекс для nullable поля  
+```sql
+create unique index stats_subpublisher_general_unique
+on stats_subpublisher_general (date, campaign_id, coalesce(adgroup_id, -1), country, subpublisher_id);
+```
