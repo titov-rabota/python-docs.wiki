@@ -119,4 +119,17 @@ qs.annotate(
 task = Task.objects.create(url=form.cleaned_data['url'])
 transaction.on_commit(lambda: get_url_length.delay(task.id))
 ```
-https://spapas.github.io/2019/02/25/django-fix-async-db/
+https://spapas.github.io/2019/02/25/django-fix-async-db/  
+  
+  
+## F() assignments persist after Model.save()  
+https://docs.djangoproject.com/en/2.0/ref/models/expressions/#f-assignments-persist-after-model-save  
+```python
+reporter = Reporters.objects.get(name='Tintin')
+reporter.stories_filed = F('stories_filed') + 1
+reporter.save()
+
+reporter.name = 'Tintin Jr.'
+reporter.save()
+```
+**stories_filed** will be updated twice in this case. If it’s initially **1**, the final value will be **3**.
