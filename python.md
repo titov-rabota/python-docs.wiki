@@ -3,6 +3,11 @@
 map('{{}}@{}'.format(job_info.account.id).format, job_info.campaign_ids)
 ```
 
+# Unpack dict item  
+```python
+platform, store_url = tuple(*app['object_store_urls'].items())
+```
+
 # Find chars in string  
 ```python
 if not set('<>').issubset(string)
