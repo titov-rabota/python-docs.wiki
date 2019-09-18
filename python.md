@@ -67,4 +67,29 @@ d = {
     **old_dict,
     **dict.fromkeys(zero_fields, 0),
 }
+```  
+  
+# bfs  
+```python
+class Workflow1:
+    dependant_workflows = []
+
+
+class Workflow2:
+    dependant_workflows = [Workflow1]
+
+
+class Workflow3:
+    dependant_workflows = [Workflow2]
+
+
+class Workflow:
+    dependant_workflows = [Workflow1, Workflow2, Workflow3]
+
+    @classmethod
+    def bfs(cls):
+        q, p = [cls], {cls}
+        return tuple(
+            [p.add(a) or q.append(a) for a in v.dependant_workflows if a not in p] + [0] and v for v in q
+        )
 ```
