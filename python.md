@@ -92,4 +92,14 @@ class Workflow:
         return tuple(
             [p.add(a) or q.append(a) for a in v.dependant_workflows if a not in p] + [0] and v for v in q
         )
+```  
+  
+  
+# Assert usage  
+For inner self-check only. We should use if-else if we want to check for recoverable errors (such as File not found)
+```python
+def apply_discount(product, discount):
+  price = int(product['price']) * discount
+  assert 0 <= price <= product['price']
+  return price
 ```
