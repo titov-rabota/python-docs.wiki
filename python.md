@@ -99,7 +99,7 @@ class Workflow:
 For inner self-check only. We should use if-else if we want to check for recoverable errors (such as File not found)
 ```python
 def apply_discount(product, discount):
-  price = int(product['price']) * discount
+  price = product['price'] * discount
   assert 0 <= price <= product['price']
   return price
 ```
