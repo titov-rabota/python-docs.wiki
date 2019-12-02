@@ -96,7 +96,7 @@ class Workflow:
   
   
 # Assert usage  
-For inner self-check only. We should use if-else if we want to check for recoverable errors (such as File not found)
+For inner self-check only. We should use if-else if we want to check for recoverable errors (such as File not found). Don't use for data validation, because assertions can be disabled via ENV.
 ```python
 def apply_discount(product, discount):
   price = product['price'] * discount
