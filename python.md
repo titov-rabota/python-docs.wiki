@@ -53,14 +53,14 @@ def func(d=dict()):
 # Find a memory leak 
 https://medium.com/nuances-of-programming/поиск-и-устранение-утечек-памяти-в-python-570d595fb0d1
 
-# default dict as a tree
+# Default dict as a tree
 ```python
 tree = lambda: defaultdict(tree)
 my_dict = tree()
 my_dict['a']['b']['c'] = 1
 ```
  
-# default dict values 
+# Default dict values 
 ```python
 zero_fields = ('field1', 'field2', 'field3',)
 d = {
@@ -69,7 +69,7 @@ d = {
 }
 ```  
   
-# bfs  
+# BFS  
 ```python
 class Workflow1:
     dependant_workflows = []
