@@ -1,3 +1,7 @@
+# Code style  
+https://docs.djangoproject.com/en/dev/internals/contributing/writing-code/coding-style/
+  
+  
 # Model manager
 https://docs.djangoproject.com/en/2.1/topics/db/managers/#default-managers
 Лучше всегда узкаываться default_manager_name
