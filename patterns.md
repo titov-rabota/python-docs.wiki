@@ -2,6 +2,11 @@
 ECS https://habr.com/ru/post/438510/
   
   
+## Паттерны  
+https://refactoring.guru/design-patterns  
+https://github.com/tylerlaberge/PyPattyrn/tree/master/pypattyrn  
+  
+  
 ## Чистая архитектура
 https://habr.com/ru/company/exness/blog/494370/  
 https://habr.com/ru/company/mobileup/blog/335382/  
