@@ -4,8 +4,8 @@ ECS https://habr.com/ru/post/438510/
   
 ## Паттерны  
 https://refactoring.guru/design-patterns  
-https://github.com/tylerlaberge/PyPattyrn/tree/master/pypattyrn  
-  
+https://github.com/tylerlaberge/PyPattyrn/tree/master/pypattyrn    https://github.com/vinta/awesome-python/blob/master/README.md#algorithms-and-design-patterns 
+
   
 ## Чистая архитектура
 https://habr.com/ru/company/exness/blog/494370/  
