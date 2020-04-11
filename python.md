@@ -1,3 +1,6 @@
+# Memory  
+https://www.youtube.com/watch?v=D0vbuIDOV4c&list=PLRdS-n5seLRrcQgUdFr0OG_XP-ZU7FcPS&index=5&t=1635s
+
 # String format  
 ```python
 map('{{}}@{}'.format(job_info.account.id).format, job_info.campaign_ids)
@@ -30,6 +33,13 @@ def _groups(seq: List[str], size: int = TWITTER_REQUEST_LIMIT) -> Generator[List
 
 for campaigns_ids_chunk in itertools.zip_longest(*[iter(campaigns_ids)] * MAX_CAMPAIGNS_IDS_PER_REQUEST):
     pass
+
+objs = (Entry(headline='Test %s' % i) for i in range(1000))
+while True:
+    batch = list(islice(objs, batch_size))
+    if not batch:
+        break
+    Entry.objects.bulk_create(batch, batch_size)
 ```
 
 https://nbviewer.jupyter.org/gist/vchaptsev/54f4c0db62f6bd742d0f2f2e9a9a9243
