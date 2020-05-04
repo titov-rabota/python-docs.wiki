@@ -1,3 +1,10 @@
+# Usage of binary search  
+```python
+def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
+    i = bisect(breakpoints, score)
+    return grades[i]
+```
+  
 # Memory  
 https://www.youtube.com/watch?v=D0vbuIDOV4c&list=PLRdS-n5seLRrcQgUdFr0OG_XP-ZU7FcPS&index=5&t=1635s
 
