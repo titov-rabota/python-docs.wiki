@@ -7,8 +7,16 @@ https://docs.djangoproject.com/en/2.1/topics/db/managers/#default-managers
 Лучше всегда узкаываться default_manager_name
 Иначе будет использоваться первый найденный
 
+
 # Model polimorphism  
 https://realpython.com/modeling-polymorphism-django-python/
+
+  
+# Sort null in the end 
+https://docs.djangoproject.com/en/3.1/ref/models/expressions/#using-f-to-sort-null-values  
+```python
+Company.objects.order_by(F('last_contacted').desc(nulls_last=True))
+```
 
 # Queryset to dict
 ```python
