@@ -1,3 +1,6 @@
+# Mock  
+[Mock Cookbook](https://chase-seibert.github.io/blog/2015/06/25/python-mocking-cookbook.html)
+
 # Usage of binary search  
 ```python
 def grade(score, breakpoints=[60, 70, 80, 90], grades='FDCBA'):
