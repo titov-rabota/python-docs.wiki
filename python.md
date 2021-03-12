@@ -1,3 +1,7 @@
+# SOLID  
+https://gist.github.com/pavel-loginov-dev/8f3ef63e265c15763d169eff4627265d
+  
+  
 # Mock  
 [Mock Cookbook](https://chase-seibert.github.io/blog/2015/06/25/python-mocking-cookbook.html)
 
